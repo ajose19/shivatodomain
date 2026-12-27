@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shivatodomain"
+version = "0.1.0"
+description = "Encuentra dominios que imitan al tuyo (typosquatting y phishing), con enfoque en español y Latinoamérica."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Angel José" }]
+keywords = ["typosquatting", "phishing", "brand-protection", "osint", "ciberseguridad"]
+dependencies = ["dnspython>=2.4"]
+
+[project.urls]
+Autor = "https://angeljose.com"
+
+[project.scripts]
+shivatodomain = "shivatodomain.cli:main"

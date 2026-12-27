@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShivaToDomain</title>
+<style nonce="__NONCE__">
+:root{--fondo:#f6f5f2;--caja:#fff;--texto:#161a24;--suave:#646b7a;--linea:#e2ded6;--acento:#d9531e;--alto:#b3261e;--medio:#9a5b00;--bajo:#2e6b45}
+@media(prefers-color-scheme:dark){:root{--fondo:#0e1220;--caja:#171d30;--texto:#eef0f6;--suave:#9aa3b8;--linea:#2a3249;--acento:#ff7a3d;--alto:#ff8a80;--medio:#ffc46b;--bajo:#7fd6a0}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--fondo);color:var(--texto)}
+main{max-width:920px;margin:0 auto;padding:48px 20px}
+h1{font-size:clamp(2rem,6vw,3rem);margin:0;letter-spacing:-.03em}
+h1 span{color:var(--acento)}
+p.lema{color:var(--suave);margin:4px 0 28px}
+.caja{background:var(--caja);border:1px solid var(--linea);border-radius:14px;padding:20px;margin-bottom:20px}
+.fila{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text]{flex:1 1 220px;min-width:0;padding:12px 14px;font:inherit;border:1px solid var(--linea);border-radius:10px;background:var(--fondo);color:var(--texto)}
+button,.boton{font:inherit;font-weight:600;padding:12px 18px;border-radius:10px;border:1px solid var(--linea);background:transparent;color:var(--texto);cursor:pointer;text-decoration:none}
+button.principal{background:var(--acento);border-color:var(--acento);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+label{display:block;margin-top:10px;color:var(--suave);font-size:.9rem}
+.hallazgo{border-top:1px solid var(--linea);padding:14px 0;display:flex;gap:16px}
+.puntos{font-size:1.6rem;font-weight:800;min-width:52px;text-align:right}
+.alto .puntos,.alto .sello{color:var(--alto)}.medio .puntos,.medio .sello{color:var(--medio)}.bajo .puntos,.bajo .sello{color:var(--bajo)}
+.dominio{font-family:ui-monospace,monospace;font-weight:600;word-break:break-all}
+.detalle{color:var(--suave);font-size:.9rem}
+.sello{font-weight:700;font-size:.85rem}
+footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:32px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Shiva<span>To</span>Domain</h1>
+<p class="lema">Destruye el disfraz de los dominios que se hacen pasar por el tuyo.</p>
+
+<section class="caja">
+  <div class="fila">
+    <input type="text" id="dominio" placeholder="mibanco.com.do" autocomplete="off" aria-label="Tu dominio">
+    <button class="principal" id="analizar">Buscar impostores</button>
+    <button id="reto">Modo reto</button>
+  </div>
+  <label><input type="checkbox" id="certificados"> Buscar también en certificados recientes (envía tu marca a crt.sh)</label>
+  <label><input type="checkbox" id="web"> Revisar las páginas (sus dueños verán tu IP)</label>
+  <p id="estado" role="status" class="detalle"></p>
+</section>
+
+<section class="caja" id="resultados" hidden></section>
+<footer>Úsalo para proteger dominios propios o que tengas permiso de vigilar.<br>__FIRMA__</footer>
+</main>
+<script nonce="__NONCE__">
+const token = "__TOKEN__";
+const $ = id => document.getElementById(id);
+
+// Todo lo que viene de terceros se pinta con textContent, nunca como HTML.
+function crear(etiqueta, texto, clase) {
+  const e = document.createElement(etiqueta);
+  if (texto !== undefined) e.textContent = texto;
+  if (clase) e.className = clase;
+  return e;
+}
+
+async function pedir(ruta, cuerpo) {
+  const opciones = cuerpo ? {method: "POST", headers: {"X-Token": token, "Content-Type": "application/json"}, body: JSON.stringify(cuerpo)} : {};
+  const r = await fetch(ruta, opciones);
+  const datos = await r.json();
+  if (!r.ok) throw Object.assign(new Error(datos.error), {id: datos.id});
+  return datos;
+}
+
+function pintar(informe, id) {
+  const zona = $("resultados");
+  zona.replaceChildren();
+  zona.hidden = false;
+  zona.append(crear("h2", `${informe.hallazgos.length} registrados de ${informe.variantes} variantes`));
+  if (informe.sin_respuesta.length)
+    zona.append(crear("p", `${informe.sin_respuesta.length} sin respuesta del DNS: no se sabe si existen.`, "detalle"));
+  informe.avisos.forEach(a => zona.append(crear("p", a, "detalle")));
+
+  const fila = crear("div", undefined, "fila");
+  for (const f of ["html", "csv", "json"]) {
+    const a = crear("a", "Descargar " + f.toUpperCase(), "boton");
+    a.href = `/api/descargar?id=${encodeURIComponent(id)}&formato=${f}&token=${encodeURIComponent(token)}`;
+    fila.append(a);
+  }
+  zona.append(fila);
+
+  for (const h of informe.hallazgos) {
+    const caja = crear("div", undefined, "hallazgo " + h.nivel);
+    const info = crear("div");
+    info.append(crear("div", h.dominio + (h.unicode !== h.dominio ? ` (${h.unicode})` : ""), "dominio"));
+    info.append(crear("div", h.descaro, "sello"));
+    info.append(crear("div", [h.tecnica, h.creado && "creado " + h.creado, h.registrador, h.abuso && "abuso: " + h.abuso].filter(Boolean).join(" · "), "detalle"));
+    info.append(crear("div", h.motivos.join("; "), "detalle"));
+    caja.append(crear("div", String(h.riesgo), "puntos"), info);
+    zona.append(caja);
+  }
+}
+
+function ocupado(si) { $("analizar").disabled = $("reto").disabled = si; }
+
+$("analizar").addEventListener("click", async () => {
+  ocupado(true);
+  $("resultados").hidden = true;
+  $("estado").textContent = "Empezando…";
+  try {
+    let id;
+    try {
+      ({id} = await pedir("/api/analizar", {dominio: $("dominio").value, web: $("web").checked, certificados: $("certificados").checked}));
+    } catch (e) {
+      if (!e.id) throw e;
+      id = e.id;  // ya había uno: mostramos su avance
+    }
+    for (;;) {
+      await new Promise(r => setTimeout(r, 1000));
+      const t = await pedir(`/api/trabajo?id=${encodeURIComponent(id)}&token=${encodeURIComponent(token)}`);
+      if (t.error) throw new Error(t.error);
+      if (t.informe) { pintar(t.informe, id); $("estado").textContent = ""; break; }
+      $("estado").textContent = t.progreso;
+    }
+  } catch (e) { $("estado").textContent = e.message; }
+  ocupado(false);
+});
+
+$("reto").addEventListener("click", async () => {
+  try {
+    const rondas = await pedir("/api/reto", {dominio: $("dominio").value});
+    $("estado").textContent = "";
+    let i = 0, aciertos = 0;
+    const zona = $("resultados");
+    zona.hidden = false;
+    const ronda = () => {
+      zona.replaceChildren();
+      if (i === rondas.length) return zona.append(crear("h2", `Resultado: ${aciertos}/${rondas.length}`));
+      const r = rondas[i], fila = crear("div", undefined, "fila"), nota = crear("p");
+      zona.append(crear("h2", `Ronda ${i + 1}: ¿cuál es el REAL?`), fila, nota);
+      r.opciones.forEach((o, n) => {
+        const b = crear("button", o, "dominio");
+        b.addEventListener("click", () => {
+          const bien = n === r.real;
+          if (bien) aciertos++;
+          [...fila.children].forEach(x => x.disabled = true);
+          nota.textContent = (bien ? "¡Bien! " : "¡Te tumbaron! ") + "El falso: " + r.pista + ".";
+          const sigue = crear("button", "Siguiente", "principal");
+          sigue.addEventListener("click", () => { i++; ronda(); });
+          zona.append(sigue);
+        });
+        fila.append(b);
+      });
+    };
+    ronda();
+  } catch (e) { $("estado").textContent = e.message; }
+});
+
+$("dominio").addEventListener("keydown", e => { if (e.key === "Enter") $("analizar").click(); });
+</script>
+</body>
+</html>
