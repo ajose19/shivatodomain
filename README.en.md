@@ -47,4 +47,4 @@ Alerts use `SHIVA_TELEGRAM_TOKEN` and `SHIVA_TELEGRAM_CHAT`, or `SHIVA_SMTP_SERV
 
 A high score is a lead, not proof of fraud. `--web` and `--certificados` contact third parties. Only monitor domains you own or are allowed to protect.
 
-Inspired by [dnstwist](https://github.com/elceef/dnstwist); written separately. MIT © 2026 Angel José.
+MIT © 2026 Angel José.

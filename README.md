@@ -100,6 +100,6 @@ No guardes esas claves en el repositorio.
 
 Para proteger dominios propios o que tengas permiso de vigilar. No visites los dominios sospechosos desde tu equipo de trabajo y no envíes un reporte sin revisarlo.
 
-## Créditos y licencia
+## Licencia
 
-Inspirado en [dnstwist](https://github.com/elceef/dnstwist) de Marcin Ulikowski; el código de ShivaToDomain está escrito aparte. Licencia MIT © 2026 Angel José: úsalo y modifícalo, conservando el aviso de autor.
+Licencia MIT © 2026 Angel José: úsalo y modifícalo, conservando el aviso de autor.
