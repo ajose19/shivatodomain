@@ -61,7 +61,8 @@ def archivos(plantilla: str) -> dict[str, str]:
                         f"<url><loc>{URL}</loc></url></urlset>\n"),
         "llms.txt": (f"# ShivaToDomain\n\n> {DESCRIPCION}\n\n- Web: {URL}\n- Código: {REPO}\n"
                      f"- Autor: Angel José (https://angeljose.com)\n\n{preguntas}"),
-        "CNAME": "shivatodomain.angeljose.com\n",
+        # Sin salto de línea: así lo escribe GitHub al guardar el dominio.
+        "CNAME": "shivatodomain.angeljose.com",
         ".nojekyll": "",
     }
 
