@@ -1,0 +1,22 @@
+# ShivaToDomain
+
+> Herramienta gratis y open source para encontrar dominios que imitan al tuyo: typosquatting y phishing, con errores típicos del español y terminaciones de Latinoamérica. Creada por Angel José.
+
+- Web: https://shivatodomain.angeljose.com/
+- Código: https://github.com/ajose19/shivatodomain
+- Autor: Angel José (https://angeljose.com)
+
+## ¿Qué es el typosquatting?
+Registrar un dominio casi igual a otro, por ejemplo cambiando una letra, para engañar a quien no se fija. Se usa para phishing contra bancos y tiendas.
+
+## ¿Cómo sé si alguien imita mi dominio?
+Escribe tu dominio en ShivaToDomain. Genera variantes, comprueba cuáles existen y las ordena por riesgo, explicando cada puntuación.
+
+## ¿Un riesgo alto significa que es un fraude?
+No. Es una pista para revisar primero, no una prueba.
+
+## ¿A dónde van mis búsquedas?
+La consulta sale de tu navegador hacia los DNS de Google y Cloudflare, y hacia rdap.org y los registros de dominios. Este sitio no las recibe ni las guarda.
+
+## ¿Es gratis?
+Sí. El código es abierto, con licencia MIT. La versión para terminal añade monitoreo, alertas y borradores de denuncia.

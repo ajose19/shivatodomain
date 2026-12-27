@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
+<title>__TITULO__</title>
+<meta name="description" content="__DESCRIPCION__">
+<meta name="author" content="Angel José">
+<link rel="canonical" href="__URL__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="__TITULO__">
+<meta property="og:description" content="__DESCRIPCION__">
+<meta property="og:url" content="__URL__">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">__DATOS__</script>
+<style>
+:root{--fondo:#f6f5f2;--caja:#fff;--texto:#161a24;--suave:#646b7a;--linea:#e2ded6;--acento:#d9531e;--alto:#b3261e;--medio:#9a5b00;--bajo:#2e6b45}
+@media(prefers-color-scheme:dark){:root{--fondo:#0e1220;--caja:#171d30;--texto:#eef0f6;--suave:#9aa3b8;--linea:#2a3249;--acento:#ff7a3d;--alto:#ff8a80;--medio:#ffc46b;--bajo:#7fd6a0}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--fondo);color:var(--texto)}
+main{max-width:920px;margin:0 auto;padding:48px 20px}
+h1{font-size:clamp(2rem,6vw,3rem);margin:0;letter-spacing:-.03em}
+h1 span{color:var(--acento)}
+p.lema{color:var(--suave);margin:4px 0 28px}
+.caja{background:var(--caja);border:1px solid var(--linea);border-radius:14px;padding:20px;margin-bottom:20px}
+.fila{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text]{flex:1 1 220px;min-width:0;padding:12px 14px;font:inherit;border:1px solid var(--linea);border-radius:10px;background:var(--fondo);color:var(--texto)}
+button,.boton{font:inherit;font-weight:600;padding:12px 18px;border-radius:10px;border:1px solid var(--linea);background:transparent;color:var(--texto);cursor:pointer;text-decoration:none}
+button.principal{background:var(--acento);border-color:var(--acento);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+label{display:block;margin-top:10px;color:var(--suave);font-size:.9rem}
+.hallazgo{border-top:1px solid var(--linea);padding:14px 0;display:flex;gap:16px}
+.puntos{font-size:1.6rem;font-weight:800;min-width:52px;text-align:right}
+.alto .puntos,.alto .sello{color:var(--alto)}.medio .puntos,.medio .sello{color:var(--medio)}.bajo .puntos,.bajo .sello{color:var(--bajo)}
+.dominio{font-family:ui-monospace,monospace;font-weight:600;word-break:break-all}
+.detalle{color:var(--suave);font-size:.9rem}
+.sello{font-weight:700;font-size:.85rem}
+footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:32px}
+[hidden]{display:none!important}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>Shiva<span>To</span>Domain</h1>
+<p class="lema">Destruye el disfraz de los dominios que se hacen pasar por el tuyo.</p>
+
+<section class="caja">
+  <form class="fila" id="formulario">
+    <input type="text" id="dominio" placeholder="mibanco.com.do" autocomplete="off" aria-label="Tu dominio">
+    <button class="principal" id="analizar" disabled>Buscar impostores</button>
+    <button type="button" id="reto" disabled>Modo reto</button>
+  </form>
+  <p id="estado" role="status" class="detalle"></p>
+  <p class="detalle">La búsqueda corre en tu navegador. Puede tardar un minuto.</p>
+</section>
+
+<section class="caja" id="resultados" hidden></section>
+
+<section class="caja">
+<h2>Detecta dominios falsos que imitan tu marca</h2>
+<p>__DESCRIPCION__</p>
+__PREGUNTAS__
+<p><a href="__REPO__">Código en GitHub</a> · <a href="https://angeljose.com">angeljose.com</a></p>
+</section>
+<footer>Úsalo para proteger dominios propios o que tengas permiso de vigilar.<br>Hecho por Angel José · @ajose19 · angeljose.com</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

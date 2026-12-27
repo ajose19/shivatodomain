@@ -6,6 +6,8 @@
 
 ShivaToDomain generates lookalikes of your domain, checks which ones are registered and scores how suspicious each one is, with reasons. It focuses on Spanish-speaking and Latin American brands: phonetic typos, Spanish lure words and LatAm TLDs. The interface and command options are in Spanish.
 
+**Try it online:** <https://shivatodomain.angeljose.com>
+
 ## Install (Python 3.9+)
 
 ```bash

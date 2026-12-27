@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
+<title>ShivaToDomain: detector gratis de dominios falsos y phishing</title>
+<meta name="description" content="Herramienta gratis y open source para encontrar dominios que imitan al tuyo: typosquatting y phishing, con errores típicos del español y terminaciones de Latinoamérica. Creada por Angel José.">
+<meta name="author" content="Angel José">
+<link rel="canonical" href="https://shivatodomain.angeljose.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ShivaToDomain: detector gratis de dominios falsos y phishing">
+<meta property="og:description" content="Herramienta gratis y open source para encontrar dominios que imitan al tuyo: typosquatting y phishing, con errores típicos del español y terminaciones de Latinoamérica. Creada por Angel José.">
+<meta property="og:url" content="https://shivatodomain.angeljose.com/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ShivaToDomain", "url": "https://shivatodomain.angeljose.com/", "description": "Herramienta gratis y open source para encontrar dominios que imitan al tuyo: typosquatting y phishing, con errores típicos del español y terminaciones de Latinoamérica. Creada por Angel José.", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "inLanguage": "es", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": ["https://github.com/ajose19/shivatodomain"], "author": {"@type": "Person", "name": "Angel José", "url": "https://angeljose.com", "sameAs": ["https://instagram.com/ajose19", "https://github.com/ajose19"]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el typosquatting?", "acceptedAnswer": {"@type": "Answer", "text": "Registrar un dominio casi igual a otro, por ejemplo cambiando una letra, para engañar a quien no se fija. Se usa para phishing contra bancos y tiendas."}}, {"@type": "Question", "name": "¿Cómo sé si alguien imita mi dominio?", "acceptedAnswer": {"@type": "Answer", "text": "Escribe tu dominio en ShivaToDomain. Genera variantes, comprueba cuáles existen y las ordena por riesgo, explicando cada puntuación."}}, {"@type": "Question", "name": "¿Un riesgo alto significa que es un fraude?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es una pista para revisar primero, no una prueba."}}, {"@type": "Question", "name": "¿A dónde van mis búsquedas?", "acceptedAnswer": {"@type": "Answer", "text": "La consulta sale de tu navegador hacia los DNS de Google y Cloudflare, y hacia rdap.org y los registros de dominios. Este sitio no las recibe ni las guarda."}}, {"@type": "Question", "name": "¿Es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El código es abierto, con licencia MIT. La versión para terminal añade monitoreo, alertas y borradores de denuncia."}}]}]}</script>
+<style>
+:root{--fondo:#f6f5f2;--caja:#fff;--texto:#161a24;--suave:#646b7a;--linea:#e2ded6;--acento:#d9531e;--alto:#b3261e;--medio:#9a5b00;--bajo:#2e6b45}
+@media(prefers-color-scheme:dark){:root{--fondo:#0e1220;--caja:#171d30;--texto:#eef0f6;--suave:#9aa3b8;--linea:#2a3249;--acento:#ff7a3d;--alto:#ff8a80;--medio:#ffc46b;--bajo:#7fd6a0}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--fondo);color:var(--texto)}
+main{max-width:920px;margin:0 auto;padding:48px 20px}
+h1{font-size:clamp(2rem,6vw,3rem);margin:0;letter-spacing:-.03em}
+h1 span{color:var(--acento)}
+p.lema{color:var(--suave);margin:4px 0 28px}
+.caja{background:var(--caja);border:1px solid var(--linea);border-radius:14px;padding:20px;margin-bottom:20px}
+.fila{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text]{flex:1 1 220px;min-width:0;padding:12px 14px;font:inherit;border:1px solid var(--linea);border-radius:10px;background:var(--fondo);color:var(--texto)}
+button,.boton{font:inherit;font-weight:600;padding:12px 18px;border-radius:10px;border:1px solid var(--linea);background:transparent;color:var(--texto);cursor:pointer;text-decoration:none}
+button.principal{background:var(--acento);border-color:var(--acento);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+label{display:block;margin-top:10px;color:var(--suave);font-size:.9rem}
+.hallazgo{border-top:1px solid var(--linea);padding:14px 0;display:flex;gap:16px}
+.puntos{font-size:1.6rem;font-weight:800;min-width:52px;text-align:right}
+.alto .puntos,.alto .sello{color:var(--alto)}.medio .puntos,.medio .sello{color:var(--medio)}.bajo .puntos,.bajo .sello{color:var(--bajo)}
+.dominio{font-family:ui-monospace,monospace;font-weight:600;word-break:break-all}
+.detalle{color:var(--suave);font-size:.9rem}
+.sello{font-weight:700;font-size:.85rem}
+footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:32px}
+[hidden]{display:none!important}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>Shiva<span>To</span>Domain</h1>
+<p class="lema">Destruye el disfraz de los dominios que se hacen pasar por el tuyo.</p>
+
+<section class="caja">
+  <form class="fila" id="formulario">
+    <input type="text" id="dominio" placeholder="mibanco.com.do" autocomplete="off" aria-label="Tu dominio">
+    <button class="principal" id="analizar" disabled>Buscar impostores</button>
+    <button type="button" id="reto" disabled>Modo reto</button>
+  </form>
+  <p id="estado" role="status" class="detalle"></p>
+  <p class="detalle">La búsqueda corre en tu navegador. Puede tardar un minuto.</p>
+</section>
+
+<section class="caja" id="resultados" hidden></section>
+
+<section class="caja">
+<h2>Detecta dominios falsos que imitan tu marca</h2>
+<p>Herramienta gratis y open source para encontrar dominios que imitan al tuyo: typosquatting y phishing, con errores típicos del español y terminaciones de Latinoamérica. Creada por Angel José.</p>
+<h3>¿Qué es el typosquatting?</h3><p>Registrar un dominio casi igual a otro, por ejemplo cambiando una letra, para engañar a quien no se fija. Se usa para phishing contra bancos y tiendas.</p><h3>¿Cómo sé si alguien imita mi dominio?</h3><p>Escribe tu dominio en ShivaToDomain. Genera variantes, comprueba cuáles existen y las ordena por riesgo, explicando cada puntuación.</p><h3>¿Un riesgo alto significa que es un fraude?</h3><p>No. Es una pista para revisar primero, no una prueba.</p><h3>¿A dónde van mis búsquedas?</h3><p>La consulta sale de tu navegador hacia los DNS de Google y Cloudflare, y hacia rdap.org y los registros de dominios. Este sitio no las recibe ni las guarda.</p><h3>¿Es gratis?</h3><p>Sí. El código es abierto, con licencia MIT. La versión para terminal añade monitoreo, alertas y borradores de denuncia.</p>
+<p><a href="https://github.com/ajose19/shivatodomain">Código en GitHub</a> · <a href="https://angeljose.com">angeljose.com</a></p>
+</section>
+<footer>Úsalo para proteger dominios propios o que tengas permiso de vigilar.<br>Hecho por Angel José · @ajose19 · angeljose.com</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

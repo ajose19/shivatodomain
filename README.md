@@ -6,6 +6,8 @@
 
 `mibanco.com.do` es tuyo. ¿Y `mivanco.com.do`, `mibanc0.com.do` o `mibanco-seguro.com`? ShivaToDomain genera esas variantes, averigua cuáles existen y te dice cuáles huelen a phishing, con sus motivos.
 
+**Pruébalo sin instalar:** <https://shivatodomain.angeljose.com>
+
 ## Qué hace
 
 - **17 técnicas** de imitación, incluidas las del español (b/v, s/z/c, y/ll, la h) y palabras gancho como `-seguro`, `-clientes` o `-verificacion`.
